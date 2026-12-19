@@ -5,10 +5,10 @@
    ===================================================== */
 const CONFIG = {
   contacts: [
-    { label: "WhatsApp 1", number: "+923410521700" },
-    { label: "WhatsApp 2", number: "+92346823950" }
+    { label: "WhatsApp 1", number: "923218560674" },
+    { label: "WhatsApp 2", number: "923410521700" }
   ],
-  // Country code + number, NO + or spaces or leading 0. Example: 923001234567
+  // Country code + number, NO + or spaces or leading 0. Example: 03001234567
   minOrder: 500,
   currency: "Rs."
 };
@@ -16,22 +16,22 @@ const CONFIG = {
 /* 4 menu items */
 const PRODUCTS = [
   {
-    id: "classic_chocolate", image: "images/classic_chocolate.png", name: "Classic Chocolate", tag: "Timeless Favorite", accent: "🍫",
+    id: "classic_chocolate", image: "images/classic_chocolate.webp", name: "Classic Chocolate", tag: "Timeless Favorite", accent: "🍫",
     desc: "Golden, soft-centered cookies loaded with chocolate chips.",
     sizes: [{label: "1 piece", price: 200}, {label: "Pack of 2", price: 380}, {label: "Pack of 3", price: 560}, {label: "Pack of 4", price: 740}, {label: "Box of 6", price: 980}]
   },
   {
-    id: "chocolate_filled", image: "images/chocolate_filled.png", name: "Chocolate Filled", tag: "Rich & Dreamy", accent: "🤎",
+    id: "chocolate_filled", image: "images/chocolate_filled.webp", name: "Chocolate Filled", tag: "Rich & Dreamy", accent: "🤎",
     desc: "Rich cocoa dough with melty chocolate chunks inside.",
     sizes: [{label: "1 piece", price: 230}, {label: "Pack of 2", price: 440}, {label: "Pack of 3", price: 675}, {label: "Pack of 4", price: 890}, {label: "Box of 6", price: 1180}]
   },
   {
-    id: "double_chocolate", image: "images/double_chocolate.png", name: "Double Chocolate", tag: "Chocolate lovers", accent: "🤎",
+    id: "double_chocolate", image: "images/double_chocolate.webp", name: "Double Chocolate", tag: "Chocolate lovers", accent: "🤎",
     desc: "Rich, deep chocolate cookie base made specially for true choco lovers.",
     sizes: [{label: "1 piece", price: 250}, {label: "Pack of 2", price: 480}, {label: "Pack of 3", price: 730}, {label: "Pack of 4", price: 970}, {label: "Box of 6", price: 1280}]
   },
   {
-    id: "cookies_cream_filled", image: "images/cookies_cream_filled.png", name: "Cookies & Cream Filled", tag: "New", accent: "🍪",
+    id: "cookies_cream_filled", image: "images/cookies_cream_filled.webp", name: "Cookies & Cream Filled", tag: "New", accent: "🍪",
     desc: "Oreo chunks on top and a smooth, creamy filling inside.",
     sizes: [{label: "1 piece", price: 280}, {label: "Pack of 2", price: 540}, {label: "Pack of 3", price: 780}, {label: "Pack of 4", price: 1020}, {label: "Box of 6", price: 1480}] 
   },
@@ -79,7 +79,7 @@ const selected = {};
 
 try {
   const saved = JSON.parse(localStorage.getItem("butterco_cart") || "[]");
-  cart = saved.filter(i => PRODUCTS.some(p => p.id === i.pid && p.sizes[i.si]) && Number.isInteger(i.qty) && i.qty > 0 && i.qty <= 50)
+  cart = saved.filter(i => PRODUCTS.some(p => p.id === i.pid && Number.isInteger(i.si) && p.sizes[i.si]) && Number.isInteger(i.qty) && i.qty > 0 && i.qty <= 50)
               .map(i => ({pid: i.pid, si: i.si, qty: i.qty}));
 } catch (e) { cart = []; }
 
@@ -228,6 +228,7 @@ function openCart() {
   $("drawer").classList.add("open"); $("overlay").classList.add("open");
   $("drawer").setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  $("drawer").inert = false;
   $("closeCart").focus();
 }
 function closeCart() {
@@ -235,6 +236,7 @@ function closeCart() {
   $("drawer").setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
   if (lastFocus) lastFocus.focus();
+  $("drawer").inert = true;
 }
 $("cartBtn").addEventListener("click", openCart);
 $("closeCart").addEventListener("click", closeCart);

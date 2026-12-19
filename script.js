@@ -16,22 +16,22 @@ const CONFIG = {
 /* 4 menu items */
 const PRODUCTS = [
   {
-    id: "classic_chocolate", image: "images/classic_chocolate.webp", name: "Classic Chocolate", tag: "Timeless Favorite", accent: "🍫",
+    id: "classic_chocolate", image: "images/classic_chocolate.webp.jpg", name: "Classic Chocolate", tag: "Timeless Favorite", accent: "🍫",
     desc: "Golden, soft-centered cookies loaded with chocolate chips.",
     sizes: [{label: "1 piece", price: 200}, {label: "Pack of 2", price: 380}, {label: "Pack of 3", price: 560}, {label: "Pack of 4", price: 740}, {label: "Box of 6", price: 980}]
   },
   {
-    id: "chocolate_filled", image: "images/chocolate_filled.webp", name: "Chocolate Filled", tag: "Rich & Dreamy", accent: "🤎",
+    id: "chocolate_filled", image: "images/chocolate_filled.webp.jpg", name: "Chocolate Filled", tag: "Rich & Dreamy", accent: "🤎",
     desc: "Rich cocoa dough with melty chocolate chunks inside.",
     sizes: [{label: "1 piece", price: 230}, {label: "Pack of 2", price: 440}, {label: "Pack of 3", price: 675}, {label: "Pack of 4", price: 890}, {label: "Box of 6", price: 1180}]
   },
   {
-    id: "double_chocolate", image: "images/double_chocolate.webp", name: "Double Chocolate", tag: "Chocolate lovers", accent: "🤎",
+    id: "double_chocolate", image: "images/double_chocolate.webp.jpg", name: "Double Chocolate", tag: "Chocolate lovers", accent: "🤎",
     desc: "Rich, deep chocolate cookie base made specially for true choco lovers.",
     sizes: [{label: "1 piece", price: 250}, {label: "Pack of 2", price: 480}, {label: "Pack of 3", price: 730}, {label: "Pack of 4", price: 970}, {label: "Box of 6", price: 1280}]
   },
   {
-    id: "cookies_cream_filled", image: "images/cookies_cream_filled.webp", name: "Cookies & Cream Filled", tag: "New", accent: "🍪",
+    id: "cookies_cream_filled", image: "images/cookies_cream_filled.webp.jpg", name: "Cookies & Cream Filled", tag: "New", accent: "🍪",
     desc: "Oreo chunks on top and a smooth, creamy filling inside.",
     sizes: [{label: "1 piece", price: 280}, {label: "Pack of 2", price: 540}, {label: "Pack of 3", price: 780}, {label: "Pack of 4", price: 1020}, {label: "Box of 6", price: 1480}] 
   },
